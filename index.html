@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WT Carpenteria | Carpenteria Metallica Pesante e Strutturale</title>
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black:       #0d0d0d;
+      --dark:        #1a1a1a;
+      --dark-mid:    #232323;
+      --mid:         #2b2b2b;
+      --steel:       #3a3a3a;
+      --grey-border: #444444;
+      --light-grey:  #8a8a8a;
+      --silver:      #c8c8c8;
+      --off-white:   #ebebeb;
+      --white:       #f5f5f5;
+      --red:         #c00000;
+      --red-dark:    #8f0000;
+      --red-glow:    rgba(192, 0, 0, 0.15);
+
+      --font-display: 'Helvetica Neue', 'Arial Black', Arial, sans-serif;
+      --font-body:    'Helvetica Neue', Arial, Helvetica, sans-serif;
+
+      --max-w: 1280px;
+      --gutter: clamp(1.5rem, 5vw, 4rem);
+      --section-pad: clamp(4rem, 8vw, 7rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--off-white);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .section {
+      padding: var(--section-pad) 0;
+    }
+
+    .section--light {
+      background: var(--white);
+      color: var(--dark);
+    }
+
+    .section--mid {
+      background: var(--dark-mid);
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+    }
+
+    .label--light {
+      color: var(--red);
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h2.section-title span {
+      color: var(--red);
+    }
+
+    .section--light h2.section-title {
+      color: var(--dark);
+    }
+
+    .divider {
+      width: 3rem;
+      height: 3px;
+      background: var(--red);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.4rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+
+    .btn--primary {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn--primary:hover {
+      background: var(--red-dark);
+      box-shadow: 0 0 0 4px var(--red-glow), 0 4px 20px rgba(192,0,0,0.35);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--grey-border);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .btn--outline-dark {
+      background: transparent;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+    }
+
+    .btn--outline-dark:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(13, 13, 13, 0.96);
+      border-bottom: 1px solid var(--grey-border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+    }
+
+    /* WT monogram */
+    .monogram {
+      width: 38px;
+      height: 38px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .monogram svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .nav-brand span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--silver);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Industrial grid background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Structural grid lines */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* Diagonal accent bar */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -10%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(165deg,
+        rgba(192,0,0,0.06) 0%,
+        rgba(192,0,0,0.02) 40%,
+        transparent 70%);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Large WT watermark */
+    .hero-watermark {
+      position: absolute;
+      right: -2%;
+      bottom: -5%;
+      font-family: var(--font-display);
+      font-size: clamp(16rem, 28vw, 32rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.025);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Red vertical accent bar */
+    .hero-redbar {
+      position: absolute;
+      left: var(--gutter);
+      top: 15%;
+      width: 3px;
+      height: 35%;
+      background: var(--red);
+      opacity: 0.7;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 6rem var(--gutter) 5rem;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-eyebrow-line {
+      width: 2rem;
+      height: 2px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .hero-eyebrow span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .title-wt {
+      display: block;
+      color: var(--white);
+    }
+
+    .hero-title .title-carp {
+      display: block;
+      color: var(--off-white);
+      opacity: 0.85;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--light-grey);
+      margin-bottom: 1rem;
+      max-width: 540px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+      color: var(--silver);
+      max-width: 480px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Hero stats bar */
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      background: var(--dark-mid);
+      border-top: 1px solid var(--grey-border);
+    }
+
+    .hero-stats-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid var(--grey-border);
+    }
+
+    .stat-item {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--grey-border);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-number em {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light-grey);
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about {
+      background: var(--dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-left {}
+
+    .about-intro {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--silver);
+      margin-bottom: 2rem;
+    }
+
+    .about-intro strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .about-body {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--light-grey);
+    }
+
+    .about-right {}
+
+    .about-panel {
+      background: var(--dark-mid);
+      border: 1px solid var(--grey-border);
+      border-top: 3px solid var(--red);
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-panel h3 {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+    }
+
+    .about-panel p {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--light-grey);
+    }
+
+    .values-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.6rem 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--off-white);
+      border-bottom: 1px solid var(--grey-border);
+    }
+
+    .values-list li:last-child { border-bottom: none; }
+
+    .values-list li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    #services {
+      background: var(--white);
+      color: var(--dark);
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .services-header { grid-template-columns: 1fr; }
+    }
+
+    .services-header-right p {
+      font-size: 0.95rem;
+      color: var(--steel);
+      line-height: 1.8;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border: 1px solid #d0d0d0;
+    }
+
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    .service-card {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid #d0d0d0;
+      border-bottom: 1px solid #d0d0d0;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .service-card:nth-child(even) { border-right: none; }
+    .service-card:nth-last-child(-n+2) { border-bottom: none; }
+
+    @media (max-width: 640px) {
+      .service-card { border-right: none; }
+      .service-card:last-child { border-bottom: none; }
+    }
+
+    /* Hover fill from left */
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--dark);
+      transform: translateX(-101%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 0;
+    }
+
+    .service-card:hover::before {
+      transform: translateX(0);
+    }
+
+    .service-card:hover .service-icon,
+    .service-card:hover .service-num,
+    .service-card:hover h3,
+    .service-card:hover p {
+      color: var(--white);
+    }
+
+    .service-card:hover .service-num {
+      color: var(--red);
+    }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      display: block;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s;
+    }
+
+    .service-icon {
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s;
+      color: var(--steel);
+    }
+
+    .service-icon svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s;
+    }
+
+    /* ============================================================
+       PROJECTS SECTION
+    ============================================================ */
+    #projects {
+      background: var(--dark-mid);
+    }
+
+    .projects-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--grey-border);
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--dark);
+    }
+
+    /* Placeholder "image" using CSS patterns */
+    .project-card:nth-child(1) .project-img { background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #111 100%); }
+    .project-card:nth-child(2) .project-img { background: linear-gradient(135deg, #222 0%, #1a1a1a 50%, #2d2d2d 100%); }
+    .project-card:nth-child(3) .project-img { background: linear-gradient(135deg, #181818 0%, #252525 50%, #121212 100%); }
+    .project-card:nth-child(4) .project-img { background: linear-gradient(135deg, #202020 0%, #1c1c1c 50%, #282828 100%); }
+    .project-card:nth-child(5) .project-img { background: linear-gradient(135deg, #1e1e1e 0%, #2c2c2c 50%, #151515 100%); }
+    .project-card:nth-child(6) .project-img { background: linear-gradient(135deg, #262626 0%, #1b1b1b 50%, #222 100%); }
+
+    .project-img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Structural overlay pattern */
+    .project-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* SVG structure illustration inside each card */
+    .project-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.06);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.3) 50%, transparent 100%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      transition: background 0.4s;
+    }
+
+    .project-card:hover .project-overlay {
+      background: linear-gradient(to top, rgba(192,0,0,0.85) 0%, rgba(13,13,13,0.4) 60%, transparent 100%);
+    }
+
+    .project-cat {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.4rem;
+      transition: color 0.3s;
+    }
+
+    .project-card:hover .project-cat { color: rgba(255,255,255,0.7); }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-meta {
+      font-size: 0.75rem;
+      color: var(--light-grey);
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
+    }
+
+    .project-card:hover .project-meta { color: rgba(255,255,255,0.65); }
+
+    /* Structural SVG art inside cards */
+    .proj-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      opacity: 0.18;
+      padding: 2rem;
+    }
+
+    .proj-art svg {
+      width: 100%;
+      max-height: 100%;
+    }
+
+    /* ============================================================
+       CERTIFICATIONS SECTION
+    ============================================================ */
+    #certifications {
+      background: var(--dark);
+      border-top: 1px solid var(--grey-border);
+      border-bottom: 1px solid var(--grey-border);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+
+    .cert-left p {
+      font-size: 0.95rem;
+      color: var(--light-grey);
+      line-height: 1.8;
+      max-width: 480px;
+    }
+
+    .cert-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--grey-border);
+    }
+
+    .cert-badge {
+      background: var(--dark-mid);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .cert-badge-icon {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--red);
+      color: var(--red);
+    }
+
+    .cert-badge-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .cert-badge-name {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .cert-badge-desc {
+      font-size: 0.75rem;
+      color: var(--light-grey);
+      line-height: 1.6;
+    }
+
+    .cert-highlight {
+      background: var(--dark-mid);
+      border: 1px solid var(--grey-border);
+      border-top: 3px solid var(--red);
+      padding: 3rem;
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .cert-highlight .cert-code {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-highlight .cert-code em {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    .cert-highlight p {
+      font-size: 0.82rem;
+      color: var(--light-grey);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact {
+      background: var(--white);
+      color: var(--dark);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .contact-intro {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--steel);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid #ddd;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.8rem 2rem;
+      border-bottom: 1px solid #ddd;
+      transition: background 0.2s;
+    }
+
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-item:hover { background: #f0f0f0; }
+
+    .contact-item-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--red);
+    }
+
+    .contact-item-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact-item-body {}
+
+    .contact-item-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item-value {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.01em;
+    }
+
+    .contact-item-sub {
+      font-size: 0.8rem;
+      color: var(--light-grey);
+      margin-top: 0.2rem;
+    }
+
+    .contact-right {}
+
+    .contact-panel {
+      background: var(--dark);
+      padding: 3rem;
+      color: var(--white);
+    }
+
+    .contact-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .contact-panel p {
+      font-size: 0.9rem;
+      color: var(--light-grey);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-panel .hours-list {
+      list-style: none;
+      border-top: 1px solid var(--grey-border);
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--grey-border);
+      font-size: 0.85rem;
+    }
+
+    .hours-list li span:first-child {
+      color: var(--silver);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .hours-list li span:last-child {
+      color: var(--light-grey);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--grey-border);
+    }
+
+    .footer-main {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--grey-border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer-brand .nav-brand {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--light-grey);
+      line-height: 1.75;
+      max-width: 280px;
+    }
+
+    .footer-cert-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--red);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .footer-col h4 {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: var(--light-grey);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      padding: 1.5rem 0;
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--steel);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-copy span {
+      color: var(--light-grey);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-legal a {
+      font-size: 0.72rem;
+      color: var(--steel);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--light-grey); }
+
+    /* ============================================================
+       SECTION TRANSITION BARS
+    ============================================================ */
+    .section-rule {
+      height: 1px;
+      background: var(--grey-border);
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS (CSS only, no JS)
+    ============================================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow  { animation: fadeInUp 0.7s ease both; animation-delay: 0.1s; }
+    .hero-title    { animation: fadeInUp 0.7s ease both; animation-delay: 0.22s; }
+    .hero-subtitle { animation: fadeInUp 0.7s ease both; animation-delay: 0.36s; }
+    .hero-tagline  { animation: fadeInUp 0.7s ease both; animation-delay: 0.45s; }
+    .hero-actions  { animation: fadeInUp 0.7s ease both; animation-delay: 0.56s; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav>
+    <div class="nav-inner">
+
+      <a href="#hero" class="nav-logo">
+        <div class="monogram">
+          <!-- WT geometric steel monogram -->
+          <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="38" height="38" fill="#1a1a1a"/>
+            <!-- W structure -->
+            <polyline points="2,8 7,28 12,16 17,28 22,8" stroke="#f5f5f5" stroke-width="2.5" stroke-linejoin="miter" fill="none"/>
+            <!-- T structure -->
+            <line x1="24" y1="8" x2="36" y2="8" stroke="#c00000" stroke-width="2.5"/>
+            <line x1="30" y1="8" x2="30" y2="28" stroke="#c00000" stroke-width="2.5"/>
+            <!-- Corner mark -->
+            <rect x="33" y="33" width="5" height="5" fill="#c00000"/>
+          </svg>
+        </div>
+        <span class="nav-brand">WT <span>Carpenteria</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">Chi Siamo</a></li>
+        <li><a href="#services">Servizi</a></li>
+        <li><a href="#projects">Lavori</a></li>
+        <li><a href="#certifications">Certificazioni</a></li>
+        <li><a href="#contact">Contatti</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn--primary">Preventivo</a>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+
+    <div class="hero-bg">
+      <div class="hero-watermark">WT</div>
+      <div class="hero-redbar"></div>
+    </div>
+
+    <div class="hero-content container">
+
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Parma, Italia — Dal 2008</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="title-wt">WT</span>
+        <span class="title-carp">Carpenteria</span>
+      </h1>
+
+      <p class="hero-subtitle">Carpenteria Metallica Pesante e Strutturale</p>
+
+      <p class="hero-tagline">
+        Precisione, robustezza e affidabilità al servizio di strutture metalliche
+        di grande scala. Ogni giunto saldato è una firma di qualità.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn--primary">Richiedi un preventivo</a>
+        <a href="#projects" class="btn btn--outline">Vedi i nostri lavori</a>
+      </div>
+
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats">
+      <div class="hero-stats-inner">
+        <div class="stat-item">
+          <div class="stat-number">15<em>+</em></div>
+          <div class="stat-label">Anni di esperienza</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">200<em>+</em></div>
+          <div class="stat-label">Progetti completati</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">EXC<em>3</em></div>
+          <div class="stat-label">Certificazione EN 1090</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50<em>+</em></div>
+          <div class="stat-label">Tonnellate / mese</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about" class="section">
+    <div class="container">
+
+      <div class="about-grid">
+
+        <div class="about-left">
+          <span class="label">Chi Siamo</span>
+          <h2 class="section-title">Acciaio,<br><span>Mestiere</span>,<br>Precisione.</h2>
+          <div class="divider"></div>
+
+          <p class="about-intro">
+            Fondata nel <strong>2008</strong> nell'area di Parma, WT Carpenteria è specializzata
+            nella realizzazione di strutture metalliche di media e grande complessità,
+            con un focus sulla <strong>qualità della saldatura</strong> e sulla
+            <strong>gestione integrata del cantiere</strong>.
+          </p>
+
+          <p class="about-body">
+            Il nostro team è composto da saldatori qualificati, carpentieri esperti
+            e tecnici specializzati in grado di seguire ogni fase del progetto:
+            dalla progettazione esecutiva alla consegna in opera. Lavoriamo su commessa
+            per conto di general contractor, studi di ingegneria e committenti privati
+            su tutto il territorio nazionale.
+          </p>
+        </div>
+
+        <div class="about-right">
+          <div class="about-panel">
+            <h3>La nostra missione</h3>
+            <p>
+              Offrire soluzioni in carpenteria metallica strutturale con standard
+              qualitativi certificati, rispettando tempi e budget. La nostra reputazione
+              si costruisce giunzione dopo giunzione, progetto dopo progetto.
+            </p>
+
+            <ul class="values-list">
+              <li>Qualità della saldatura certificata</li>
+              <li>Rispetto dei tempi di consegna</li>
+              <li>Sicurezza come priorità assoluta</li>
+              <li>Trasparenza verso il cliente</li>
+              <li>Team tecnico specializzato</li>
+            </ul>
+          </div>
+
+          <div class="about-panel">
+            <h3>Area operativa</h3>
+            <p>
+              Operativi su tutto il territorio nazionale. Sede produttiva a Parma
+              con parco macchine attrezzato per taglio plasma, saldatura MIG/MAG/TIG
+              e lavorazione di lamiera e profilati pesanti.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES SECTION
+  ============================================================ -->
+  <section id="services" class="section section--light">
+    <div class="container">
+
+      <div class="services-header">
+        <div class="services-header-left">
+          <span class="label label--light">Servizi</span>
+          <h2 class="section-title" style="color:var(--dark)">Le Nostre<br><span>Lavorazioni</span></h2>
+          <div class="divider"></div>
+        </div>
+        <div class="services-header-right">
+          <p>
+            Offriamo un ciclo completo di lavorazioni in carpenteria metallica,
+            dalla progettazione alla posa in opera. Ogni processo è seguito da
+            personale tecnico qualificato con attrezzature industriali di ultima generazione.
+          </p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Service 1 -->
+        <div class="service-card">
+          <span class="service-num">01 — Servizio</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+              <path d="M8 32 L20 10 L32 32" />
+              <line x1="12" y1="24" x2="28" y2="24"/>
+              <circle cx="20" cy="10" r="2" fill="currentColor" stroke="none"/>
+              <line x1="20" y1="32" x2="20" y2="36"/>
+              <line x1="8" y1="32" x2="4" y2="36"/>
+              <line x1="32" y1="32" x2="36" y2="36"/>
+            </svg>
+          </div>
+          <h3>Saldatura e Assemblaggio</h3>
+          <p>Saldatura MIG/MAG, TIG e ad elettrodo su strutture metalliche di qualsiasi dimensione. Personale qualificato secondo EN ISO 9606-1. Lavorazioni in officina e in cantiere.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <span class="service-num">02 — Servizio</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="32" height="32"/>
+              <rect x="10" y="10" width="20" height="20" fill="none"/>
+              <line x1="4" y1="14" x2="36" y2="14"/>
+              <line x1="4" y1="26" x2="36" y2="26"/>
+              <line x1="14" y1="4" x2="14" y2="36"/>
+              <line x1="26" y1="4" x2="26" y2="36"/>
+            </svg>
+          </div>
+          <h3>Carpenteria Medio-Pesante</h3>
+          <p>Realizzazione di strutture portanti in acciaio: travi, pilastri, capriate, mezzanini industriali. Lavorazione di profilati HEA/HEB/IPE e lamiere fino a 80mm di spessore.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <span class="service-num">03 — Servizio</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+              <path d="M6 34 L34 6"/>
+              <path d="M6 20 L20 6" stroke-dasharray="3 2"/>
+              <path d="M20 34 L34 20" stroke-dasharray="3 2"/>
+              <circle cx="6" cy="34" r="2.5" fill="currentColor" stroke="none"/>
+              <circle cx="34" cy="6" r="2.5" fill="#c00000" stroke="none"/>
+              <path d="M26 16 L32 10 L34 14" fill="none"/>
+            </svg>
+          </div>
+          <h3>Taglio Plasma CNC</h3>
+          <p>Taglio plasma ad alta definizione su lamiere e profilati. Precisione al decimo di millimetro, tagli netti su acciaio inox, corten e acciaio al carbonio. Ottimizzazione nesting per minimizzare gli sfridi.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <span class="service-num">04 — Servizio</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+              <path d="M4 36 L4 16 L20 4 L36 16 L36 36 Z"/>
+              <line x1="4" y1="22" x2="36" y2="22"/>
+              <line x1="4" y1="29" x2="36" y2="29"/>
+              <line x1="14" y1="36" x2="14" y2="16"/>
+              <line x1="26" y1="36" x2="26" y2="16"/>
+            </svg>
+          </div>
+          <h3>Strutture Metalliche su Misura</h3>
+          <p>Progettazione e realizzazione di strutture metalliche speciali: pensiline, scale industriali, passerelle, carpenteria architettonica. Ogni commessa è trattata come un progetto su misura.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROJECTS SECTION
+  ============================================================ -->
+  <section id="projects" class="section">
+    <div class="container">
+
+      <div class="projects-header">
+        <div>
+          <span class="label">Portfolio</span>
+          <h2 class="section-title">Opere<br><span>Realizzate</span></h2>
+          <div class="divider"></div>
+        </div>
+        <a href="#contact" class="btn btn--outline">Richiedi un preventivo</a>
+      </div>
+
+    </div>
+
+    <div class="container" style="padding-left:0; padding-right:0; max-width:100%;">
+      <div style="max-width: var(--max-w); margin:0 auto; padding:0 var(--gutter);">
+        <div class="projects-grid">
+
+          <!-- Project 1 -->
+          <div class="project-card">
+            <div class="project-img">
+              <div class="proj-art">
+                <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="0" y1="200" x2="150" y2="20" stroke="white" stroke-width="2"/>
+                  <line x1="300" y1="200" x2="150" y2="20" stroke="white" stroke-width="2"/>
+                  <line x1="0" y1="200" x2="300" y2="200" stroke="white" stroke-width="2"/>
+                  <line x1="40" y1="164" x2="260" y2="164" stroke="white" stroke-width="1.5"/>
+                  <line x1="80" y1="130" x2="220" y2="130" stroke="white" stroke-width="1.5"/>
+                  <line x1="120" y1="96" x2="180" y2="96" stroke="white" stroke-width="1.5"/>
+                  <line x1="75" y1="130" x2="40" y2="164" stroke="white" stroke-width="1"/>
+                  <line x1="225" y1="130" x2="260" y2="164" stroke="white" stroke-width="1"/>
+                  <line x1="115" y1="96" x2="80" y2="130" stroke="white" stroke-width="1"/>
+                  <line x1="185" y1="96" x2="220" y2="130" stroke="white" stroke-width="1"/>
+                  <line x1="150" y1="20" x2="120" y2="96" stroke="white" stroke-width="1"/>
+                  <line x1="150" y1="20" x2="180" y2="96" stroke="white" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <div class="project-cat">Architettura — Milano</div>
+              <div class="project-name">Struttura Libeskind</div>
+              <div class="project-meta">Carpenteria strutturale pesante · 2022</div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <div class="project-img">
+              <div class="proj-art">
+                <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="20" y="160" width="260" height="10" stroke="white" stroke-width="1.5"/>
+                  <rect x="60" y="40" width="180" height="120" stroke="white" stroke-width="2"/>
+                  <line x1="60" y1="80" x2="240" y2="80" stroke="white" stroke-width="1"/>
+                  <line x1="60" y1="120" x2="240" y2="120" stroke="white" stroke-width="1"/>
+                  <line x1="100" y1="40" x2="100" y2="160" stroke="white" stroke-width="1"/>
+                  <line x1="150" y1="40" x2="150" y2="160" stroke="white" stroke-width="1"/>
+                  <line x1="200" y1="40" x2="200" y2="160" stroke="white" stroke-width="1"/>
+                  <path d="M 60 40 L 20 20 L 280 20 L 240 40 Z" stroke="white" stroke-width="1.5" fill="none"/>
+                  <line x1="20" y1="20" x2="20" y2="160" stroke="white" stroke-width="1.5"/>
+                  <line x1="280" y1="20" x2="280" y2="160" stroke="white" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <div class="project-cat">Infrastruttura — Brescia</div>
+              <div class="project-name">Stazione di Brescia</div>
+              <div class="project-meta">Coperture metalliche · 2021</div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card">
+            <div class="project-img">
+              <div class="proj-art">
+                <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="80" width="280" height="110" stroke="white" stroke-width="2"/>
+                  <path d="M 10 80 L 150 20 L 290 80" stroke="white" stroke-width="2"/>
+                  <line x1="150" y1="20" x2="150" y2="80" stroke="white" stroke-width="1.5" stroke-dasharray="5 3"/>
+                  <line x1="10" y1="130" x2="290" y2="130" stroke="white" stroke-width="1"/>
+                  <rect x="30" y="130" width="40" height="60" stroke="white" stroke-width="1.5"/>
+                  <rect x="130" y="130" width="40" height="60" stroke="white" stroke-width="1.5"/>
+                  <rect x="230" y="130" width="40" height="60" stroke="white" stroke-width="1.5"/>
+                  <line x1="50" y1="100" x2="50" y2="80" stroke="white" stroke-width="1"/>
+                  <line x1="150" y1="100" x2="150" y2="80" stroke="white" stroke-width="1"/>
+                  <line x1="250" y1="100" x2="250" y2="80" stroke="white" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <div class="project-cat">Industriale — Parma</div>
+              <div class="project-name">Capannoni Industriali</div>
+              <div class="project-meta">Strutture in acciaio · 2023</div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-card">
+            <div class="project-img">
+              <div class="proj-art">
+                <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="10" y1="180" x2="290" y2="180" stroke="white" stroke-width="2"/>
+                  <line x1="30" y1="180" x2="30" y2="30" stroke="white" stroke-width="2.5"/>
+                  <line x1="270" y1="180" x2="270" y2="30" stroke="white" stroke-width="2.5"/>
+                  <line x1="10" y1="30" x2="290" y2="30" stroke="white" stroke-width="2"/>
+                  <line x1="30" y1="180" x2="150" y2="30" stroke="white" stroke-width="1.5"/>
+                  <line x1="270" y1="180" x2="150" y2="30" stroke="white" stroke-width="1.5"/>
+                  <line x1="90" y1="180" x2="90" y2="130" stroke="white" stroke-width="1"/>
+                  <line x1="150" y1="180" x2="150" y2="105" stroke="white" stroke-width="1"/>
+                  <line x1="210" y1="180" x2="210" y2="130" stroke="white" stroke-width="1"/>
+                  <line x1="30" y1="130" x2="270" y2="130" stroke="white" stroke-width="1"/>
+                  <line x1="30" y1="105" x2="270" y2="105" stroke="white" stroke-width="1" stroke-dasharray="4 3"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <div class="project-cat">Ponte — Mantova</div>
+              <div class="project-name">Passerella Pedonale</div>
+              <div class="project-meta">Struttura reticolare · 2022</div>
+            </div>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="project-card">
+            <div class="project-img">
+              <div class="proj-art">
+                <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="20" y="20" width="260" height="160" stroke="white" stroke-width="2"/>
+                  <line x1="20" y1="60" x2="280" y2="60" stroke="white" stroke-width="1"/>
+                  <line x1="20" y1="100" x2="280" y2="100" stroke="white" stroke-width="1"/>
+                  <line x1="20" y1="140" x2="280" y2="140" stroke="white" stroke-width="1"/>
+                  <line x1="65" y1="20" x2="65" y2="180" stroke="white" stroke-width="1"/>
+                  <line x1="110" y1="20" x2="110" y2="180" stroke="white" stroke-width="1"/>
+                  <line x1="155" y1="20" x2="155" y2="180" stroke="white" stroke-width="1"/>
+                  <line x1="200" y1="20" x2="200" y2="180" stroke="white" stroke-width="1"/>
+                  <line x1="245" y1="20" x2="245" y2="180" stroke="white" stroke-width="1"/>
+                  <line x1="20" y1="20" x2="280" y2="180" stroke="white" stroke-width="1" stroke-dasharray="6 3" opacity="0.5"/>
+                  <line x1="280" y1="20" x2="20" y2="180" stroke="white" stroke-width="1" stroke-dasharray="6 3" opacity="0.5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <div class="project-cat">Logistica — Piacenza</div>
+              <div class="project-name">Mezzanino Industriale</div>
+              <div class="project-meta">Soppalco metallico · 2023</div>
+            </div>
+          </div>
+
+          <!-- Project 6 -->
+          <div class="project-card">
+            <div class="project-img">
+              <div class="proj-art">
+                <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="150" cy="100" r="80" stroke="white" stroke-width="2"/>
+                  <circle cx="150" cy="100" r="55" stroke="white" stroke-width="1.5"/>
+                  <circle cx="150" cy="100" r="30" stroke="white" stroke-width="1"/>
+                  <line x1="70" y1="100" x2="230" y2="100" stroke="white" stroke-width="1.5"/>
+                  <line x1="150" y1="20" x2="150" y2="180" stroke="white" stroke-width="1.5"/>
+                  <line x1="93" y1="43" x2="207" y2="157" stroke="white" stroke-width="1" stroke-dasharray="4 3"/>
+                  <line x1="207" y1="43" x2="93" y2="157" stroke="white" stroke-width="1" stroke-dasharray="4 3"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <div class="project-cat">Speciale — Reggio Emilia</div>
+              <div class="project-name">Copertura Tensostruttura</div>
+              <div class="project-meta">Carpenteria speciale · 2021</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CERTIFICATIONS SECTION
+  ============================================================ -->
+  <section id="certifications" class="section">
+    <div class="container">
+
+      <span class="label">Qualità & Conformità</span>
+      <h2 class="section-title">Certificazioni<br><span>& Standard</span></h2>
+      <div class="divider"></div>
+
+      <div class="cert-highlight">
+        <span class="cert-code">EN 1090-1 <em>EXC3</em></span>
+        <p>Esecuzione di strutture di acciaio e alluminio — Classe di Esecuzione 3</p>
+      </div>
+
+      <div class="cert-grid" style="margin-top:2.5rem;">
+        <div class="cert-left">
+          <p>
+            WT Carpenteria è certificata secondo la norma <strong style="color:var(--white)">UNI EN 1090-1</strong> con Classe di Esecuzione
+            <strong style="color:var(--white)">EXC3</strong>, il livello che attesta la capacità di realizzare
+            strutture metalliche per applicazioni critiche e ad elevata responsabilità.
+          </p>
+          <br>
+          <p>
+            La certificazione garantisce la conformità dei processi produttivi, della
+            qualifica dei saldatori e della documentazione tecnica agli standard
+            europei più esigenti. Un requisito fondamentale per opere strutturali,
+            infrastrutture e appalti pubblici.
+          </p>
+          <br>
+          <a href="#contact" class="btn btn--outline" style="margin-top:1rem;">Richiedi documentazione</a>
+        </div>
+
+        <div class="cert-right">
+          <div class="cert-badge">
+            <div class="cert-badge-icon">
+              <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+                <path d="M11 2L13.5 8.5L20 9L15 14L16.5 20.5L11 17L5.5 20.5L7 14L2 9L8.5 8.5L11 2Z"/>
+              </svg>
+            </div>
+            <div class="cert-badge-name">EN 1090 EXC3</div>
+            <div class="cert-badge-desc">Massima classe per strutture metalliche portanti</div>
+          </div>
+
+          <div class="cert-badge">
+            <div class="cert-badge-icon">
+              <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="16" height="16"/>
+                <path d="M7 11L10 14L15 8"/>
+              </svg>
+            </div>
+            <div class="cert-badge-name">ISO 9001</div>
+            <div class="cert-badge-desc">Sistema di gestione qualità certificato</div>
+          </div>
+
+          <div class="cert-badge">
+            <div class="cert-badge-icon">
+              <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="11" y1="7" x2="11" y2="11"/>
+                <line x1="11" y1="11" x2="14" y2="14"/>
+              </svg>
+            </div>
+            <div class="cert-badge-name">EN ISO 9606-1</div>
+            <div class="cert-badge-desc">Qualifica saldatori per acciaio strutturale</div>
+          </div>
+
+          <div class="cert-badge">
+            <div class="cert-badge-icon">
+              <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2">
+                <path d="M11 2v4M11 16v4M2 11h4M16 11h4"/>
+                <circle cx="11" cy="11" r="5"/>
+              </svg>
+            </div>
+            <div class="cert-badge-name">SOA OG11</div>
+            <div class="cert-badge-desc">Attestazione per opere pubbliche</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact" class="section section--light">
+    <div class="container">
+
+      <span class="label label--light">Contatti</span>
+      <h2 class="section-title" style="color:var(--dark)">Parlaci del<br><span>Tuo Progetto</span></h2>
+      <div class="divider"></div>
+
+      <div class="contact-layout">
+
+        <div class="contact-left">
+          <p class="contact-intro">
+            Ogni struttura inizia da una conversazione.
+            Contattaci per ricevere una consulenza tecnica gratuita
+            e un preventivo personalizzato per il tuo progetto.
+          </p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 1.5C6.5 1.5 4.5 3.5 4.5 6C4.5 9.5 9 16.5 9 16.5C9 16.5 13.5 9.5 13.5 6C13.5 3.5 11.5 1.5 9 1.5Z"/>
+                  <circle cx="9" cy="6" r="2"/>
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">Sede</div>
+                <div class="contact-item-value">Via Industriale, 42 — Parma (PR)</div>
+                <div class="contact-item-sub">43122 — Emilia-Romagna, Italia</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 3h3l1.5 4L6 8.5C7.5 11.5 11 12 11 12l1.5-1.5L16 12v3c0 0-1 2-4 1C5 14 2 8 2 5c-1-3 1-2 1-2Z"/>
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">Telefono</div>
+                <div class="contact-item-value">+39 0521 000 000</div>
+                <div class="contact-item-sub">Lun–Ven, 8:00 – 17:00</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="4" width="14" height="10"/>
+                  <path d="M2 4L9 10L16 4"/>
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">info@wtcarpenteria.it</div>
+                <div class="contact-item-sub">Risposta entro 24 ore lavorative</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="2" width="14" height="14"/>
+                  <line x1="2" y1="7" x2="16" y2="7"/>
+                  <line x1="7" y1="7" x2="7" y2="16"/>
+                </svg>
+              </div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">P.IVA</div>
+                <div class="contact-item-value">IT 00000000000</div>
+                <div class="contact-item-sub">REA: PR – 000000</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="contact-right">
+          <div class="contact-panel">
+            <h3>Orari di Apertura</h3>
+            <p>
+              Il nostro ufficio tecnico è a disposizione per sopralluoghi,
+              consulenze e preventivi. Disponibili anche per urgenze cantiere.
+            </p>
+
+            <ul class="hours-list">
+              <li><span>Lunedì – Venerdì</span><span>08:00 – 17:00</span></li>
+              <li><span>Sabato</span><span>08:00 – 12:00</span></li>
+              <li><span>Domenica</span><span>Chiuso</span></li>
+              <li><span>Urgenze cantiere</span><span>H24 su accordo</span></li>
+            </ul>
+          </div>
+
+          <div style="margin-top:1.5px; background:var(--dark-mid); border:1px solid var(--grey-border); padding:2.5rem; color:var(--white);">
+            <div style="display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.5rem;">
+              <div style="width:40px;height:40px;background:var(--red);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="white" stroke-width="2" width="18" height="18">
+                  <path d="M9 2L10.5 7H15.5L11.5 10L13 15L9 12L5 15L6.5 10L2.5 7H7.5Z"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:0.3rem;">Certificati</div>
+                <div style="font-size:0.88rem;color:var(--silver);line-height:1.6;">Richiedi copia della certificazione EN 1090-1 EXC3 e delle qualifiche dei saldatori per i tuoi uffici gara.</div>
+              </div>
+            </div>
+            <a href="mailto:info@wtcarpenteria.it" class="btn btn--primary" style="width:100%;text-align:center;display:block;">
+              Scrivi ora
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+
+          <div class="footer-brand">
+            <span class="nav-brand" style="display:block;margin-bottom:0.8rem;font-size:1.15rem;">
+              WT <span style="color:var(--red);">Carpenteria</span>
+            </span>
+            <p>
+              Carpenteria metallica pesante e strutturale.<br>
+              Progettazione, saldatura e montaggio di strutture in acciaio
+              per il settore industriale, infrastrutturale e civile.
+            </p>
+            <div class="footer-cert-tag">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" width="12" height="12">
+                <path d="M6 1L7.2 4.2H10.5L7.9 6.2L8.8 9.5L6 7.6L3.2 9.5L4.1 6.2L1.5 4.2H4.8Z"/>
+              </svg>
+              EN 1090-1 EXC3 Certificata
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigazione</h4>
+            <ul>
+              <li><a href="#about">Chi siamo</a></li>
+              <li><a href="#services">Servizi</a></li>
+              <li><a href="#projects">Lavori</a></li>
+              <li><a href="#certifications">Certificazioni</a></li>
+              <li><a href="#contact">Contatti</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Lavorazioni</h4>
+            <ul>
+              <li><a href="#services">Saldatura MIG/MAG/TIG</a></li>
+              <li><a href="#services">Carpenteria pesante</a></li>
+              <li><a href="#services">Taglio plasma CNC</a></li>
+              <li><a href="#services">Strutture su misura</a></li>
+              <li><a href="#services">Montaggio in opera</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <div class="footer-copy">
+            &copy; 2024 <span>WT Carpenteria S.r.l.</span> — P.IVA IT 00000000000 — Tutti i diritti riservati
+          </div>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+</body>
+</html>
